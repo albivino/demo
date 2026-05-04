@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calla Photographie - Profesjonalna fotografia w Czarnkowie. Sesje rodzinne, roczkowe, ciążowe i okolicznościowe.">
+    <title>Calla Photographie | Fotograf Czarnków</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --beige: #d4cfc7;
+            --beige-dark: #c9c4bc;
+            --cream: #f5f3ef;
+            --gold: #b8a98b;
+            --dark: #3d3d3d;
+            --gray: #6b6b6b;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; line-height: 1.6; color: var(--dark); background: var(--cream); }
+
+        /* Navigation */
+        /* Navigation */
+header { 
+    background: rgba(218, 218, 218, 0.95); 
+    backdrop-filter: blur(10px); 
+    position: fixed; 
+    width: 100%; 
+    top: 0; 
+    z-index: 1000; 
+    padding: 0.8rem 0; 
+    border-bottom: 1px solid rgba(184, 169, 139, 0.3); 
+}
+
+nav { 
+    max-width: 1400px; 
+    margin: 0 auto; 
+    padding: 0 2rem; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.logo-container { 
+    display: block; 
+    text-decoration: none; 
+}
+
+.logo-img { 
+    height: 80px; 
+    width: 150px; 
+    transition: 0.3s; 
+    filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.6));
+}
+
+.logo-img:hover { 
+    transform: scale(1.05); 
+    opacity: 0.8; 
+}
+
+.nav-links { 
+    display: flex; 
+    gap: 2.5rem; 
+    list-style: none; 
+}
+
+.nav-links a { 
+    text-decoration: none; 
+    color: var(--dark); 
+    font-weight: 400; 
+    font-size: 0.85rem; 
+    letter-spacing: 2px; 
+    text-transform: uppercase; 
+    transition: 0.3s; 
+}
+
+.nav-links a:hover { 
+    color: var(--gold); 
+}
+
+
+        /* Hero */
+        .hero { height: 100vh; background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('tlo.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+        .hero-logo { height: 180px; width: 350px; margin-bottom: 1.5rem; filter: drop-shadow(0px 4px 15px rgba(0, 0, 0, 0.7)); }
+        .hero-content h1 { font-family: 'Great Vibes', cursive; font-size: 5rem; margin-bottom: 1rem; color: var(--white); line-height: 1.2; }
+        .hero-content p { font-size: 1rem; margin-bottom: 2rem; letter-spacing: 4px; text-transform: uppercase; color: var(--beige); }
+        .btn { display: inline-block; background: var(--white); color: var(--dark); padding: 1rem 2.5rem; text-decoration: none; font-weight: 500; transition: 0.3s; text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; border: 1px solid var(--white); }
+        .btn:hover { background: transparent; color: var(--white); }
+        .btn-outline { background: transparent; border: 1px solid var(--white); color: var(--white); margin-left: 1rem; }
+        .btn-outline:hover { background: var(--white); color: var(--dark); }
+
+        section { padding: 6rem 2rem; }
+        .section-title { text-align: center; font-family: 'Great Vibes', cursive; font-size: 3.5rem; margin-bottom: 1rem; color: var(--dark); line-height: 1.2; }
+        .section-subtitle { text-align: center; color: var(--gray); margin-bottom: 3rem; letter-spacing: 3px; text-transform: uppercase; font-size: 0.85rem; }
+
+        /* About */
+        .about { background: var(--beige); }
+        .about-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-img { width: 100%; height: 500px; object-fit: cover; border: 1px solid var(--gold); }
+        .about-text h3 { font-family: 'Great Vibes', cursive; font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--dark); line-height: 1.2; }
+        .about-text p { margin-bottom: 1rem; color: var(--gray); }
+
+        /* Portfolio */
+        .portfolio { background: var(--cream); }
+        .portfolio-filters { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 3rem; flex-wrap: wrap; }
+        .filter-btn { background: transparent; border: 1px solid var(--gray); color: var(--gray); padding: 0.5rem 1.5rem; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; }
+        .filter-btn:hover, .filter-btn.active { border-color: var(--gold); color: var(--gold); }
+        .portfolio-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; }
+        .portfolio-item { position: relative; overflow: hidden; height: 400px; cursor: pointer; }
+        .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .portfolio-item:hover img { transform: scale(1.1); }
+        .portfolio-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(61, 61, 61, 0.8); display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.3s; }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-overlay h4 { font-family: 'Great Vibes', cursive; font-size: 2rem; color: var(--white); line-height: 1.2; }
+
+        /* Services */
+        .services { background: var(--beige); }
+        .services-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .service-card { background: var(--cream); padding: 3rem 2rem; text-align: center; border: 1px solid rgba(184, 169, 139, 0.3); transition: 0.3s; }
+        .service-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+        .service-icon { font-size: 2.5rem; color: var(--gold); margin-bottom: 1.5rem; }
+        .service-card h3 { font-family: 'Great Vibes', cursive; font-size: 1.8rem; margin-bottom: 1rem; color: var(--dark); line-height: 1.2; }
+        .service-card p { color: var(--gray); margin-bottom: 1.5rem; font-size: 0.9rem; }
+        .service-price { color: var(--gold); font-weight: 600; font-size: 1.1rem; }
+
+        /* Pricing */
+        .pricing { background: var(--cream); }
+        .pricing-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .pricing-card { background: var(--white); padding: 3rem 2rem; text-align: center; border: 1px solid rgba(184, 169, 139, 0.3); transition: 0.3s; position: relative; }
+        .pricing-card.featured { border-color: var(--gold); }
+        .pricing-card.featured::before { content: 'POLECANY'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--white); padding: 0.3rem 1.5rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 2px; }
+        .pricing-card h3 { font-family: 'Great Vibes', cursive; font-size: 2rem; margin-bottom: 0.5rem; color: var(--dark); line-height: 1.2; }
+        .pricing-card .price { font-size: 2.5rem; color: var(--gold); margin-bottom: 2rem; font-family: 'Montserrat', sans-serif; font-weight: 300; }
+        .pricing-card ul { list-style: none; margin-bottom: 2rem; }
+        .pricing-card ul li { padding: 0.8rem 0; color: var(--gray); border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 0.9rem; }
+        .pricing-card ul li:last-child { border: none; }
+        .pricing-card .btn { background: var(--dark); color: var(--white); border-color: var(--dark); width: 100%; }
+        .pricing-card .btn:hover { background: var(--gold); border-color: var(--gold); }
+
+        /* Contact */
+        .contact { background: var(--beige); }
+        .contact-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .contact-info h3 { font-family: 'Great Vibes', cursive; font-size: 2rem; margin-bottom: 1.5rem; color: var(--dark); line-height: 1.2; }
+        .contact-info p { margin-bottom: 1rem; color: var(--gray); }
+        .contact-info a { color: var(--gold); text-decoration: none; }
+        .contact-info a:hover { text-decoration: underline; }
+        .social-links { display: flex; gap: 1rem; margin-top: 2rem; }
+        .social-links a { width: 45px; height: 45px; border: 1px solid var(--gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gray); text-decoration: none; transition: 0.3s; }
+        .social-links a:hover { border-color: var(--gold); color: var(--gold); }
+        .contact-form input, .contact-form textarea, .contact-form select { width: 100%; padding: 1rem; margin-bottom: 1.5rem; border: 1px solid var(--gray); background: var(--white); color: var(--dark); font-family: inherit; font-size: 0.95rem; transition: 0.3s; }
+        .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { outline: none; border-color: var(--gold); }
+        .contact-form button { background: var(--dark); color: var(--white); padding: 1rem 2rem; border: none; cursor: pointer; font-weight: 500; transition: 0.3s; text-transform: uppercase; letter-spacing: 2px; width: 100%; font-size: 0.85rem; }
+        .contact-form button:hover { background: var(--gold); }
+
+        /* Footer */
+        /* Footer */
+footer { 
+    background: var(--dark); 
+    color: var(--gray); 
+    text-align: center; 
+    padding: 3rem 2rem; 
+}
+
+.footer-logo { 
+    height: 80px; 
+    width: auto; 
+    margin-bottom: 1.5rem; 
+    filter: brightness(0) invert(1); /* Makes logo white on dark background */
+}
+
+.copyright { 
+    margin-top: 2rem; 
+    padding-top: 2rem; 
+    border-top: 1px solid rgba(255,255,255,0.1); 
+    font-size: 0.8rem; 
+}
+
+        /* Scroll Animation */
+        .scroll-animate { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+        .scroll-animate.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            .about-container { grid-template-columns: 1fr; }
+            .contact-container { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="#" class="logo-container">
+            <img src="logo.png" alt="Calla Photographie Logo" class="logo-img">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#about">O mnie</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#services">Usługi</a></li>
+            <li><a href="#pricing">Cennik</a></li>
+            <li><a href="#contact">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+    <section class="hero">
+        <div class="hero-content">
+            <img src="logo.png" alt="Calla Photographie" class="hero-logo">
+            <p>Profesjonalna Fotografia</p>
+            <a href="#portfolio" class="btn">Zobacz Portfolio</a>
+            <a href="#contact" class="btn btn-outline">Umów Sesję</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-container">
+            <img src="ja.jpg" alt="Fotograf" class="about-img scroll-animate">
+            <div class="about-text scroll-animate">
+                <h3>O Mnie</h3>
+                <p>Nazywam się Klaudia i jestem fotografem z pasją. Moja przygoda z fotografią zaczęła się wiele lat temu i od tamtego czasu nieustannie rozwijam swoje umiejętności.</p>
+                <p>Specjalizuję się w fotografii rodzinnej, portretowej i okolicznościowej. Każda sesja to dla mnie wyjątkowa historia, którą chcę uwiecznić w najpiękniejszy sposób.</p>
+                <p>Pracuję w Czarnkowie i okolicach. Zapraszam do mojego studia lub na sesje plenerowe w malowniczych lokalizacjach.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/CallaPhotographie" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/callaphotographie" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <h2 class="section-title scroll-animate">Portfolio</h2>
+        <p class="section-subtitle scroll-animate">Wybrane Realizacje</p>
+        <div class="portfolio-filters">
+            <button class="filter-btn active" data-filter="all">Wszystkie</button>
+            <button class="filter-btn" data-filter="roczkowe">Roczkowe</button>
+            <button class="filter-btn" data-filter="rodzinne">Rodzinne</button>
+            <button class="filter-btn" data-filter="ciazowe">Ciążowe</button>
+            <button class="filter-btn" data-filter="narzeczenskie">Narzeczeńskie</button>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-item scroll-animate" data-category="roczkowe">
+                <img src="1.jpg" alt="Sesja roczkowa">
+                <div class="portfolio-overlay"><h4>Sesja Roczkowa</h4></div>
+            </div>
+            <div class="portfolio-item scroll-animate" data-category="rodzinne">
+                <img src="rodzina.jpg" alt="Sesja rodzinna">
+                <div class="portfolio-overlay"><h4>Sesja Rodzinna</h4></div>
+            </div>
+            <div class="portfolio-item scroll-animate" data-category="ciazowe">
+                <img src="ciazowa.jpg" alt="Sesja ciążowa">
+                <div class="portfolio-overlay"><h4>Sesja Ciążowa</h4></div>
+            </div>
+            <div class="portfolio-item scroll-animate" data-category="narzeczenskie">
+                <img src="mal.jpg" alt="Sesja narzeczeńska">
+                <div class="portfolio-overlay"><h4>Sesja Narzeczeńska</h4></div>
+            </div>
+            <div class="portfolio-item scroll-animate" data-category="portretowe">
+                <img src="portret.jpg" alt="Sesja portretowa">
+                <div class="portfolio-overlay"><h4>Sesja Portretowa</h4></div>
+            </div>
+            <div class="portfolio-item scroll-animate" data-category="biznesowe">
+                <img src="biznes.jpg" alt="Sesja biznesowa">
+                <div class="portfolio-overlay"><h4>Sesja Biznesowa</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2 class="section-title scroll-animate">Usługi</h2>
+        <p class="section-subtitle scroll-animate">Co Oferuję</p>
+        <div class="services-grid">
+            <div class="service-card scroll-animate">
+                <div class="service-icon"><i class="fas fa-baby"></i></div>
+                <h3>Sesje Roczkowe</h3>
+                <p>Uwiecznij pierwszy rok swojego dziecka w pięknej sesji zdjęciowej.</p>
+                <span class="service-price">od 350 zł</span>
+            </div>
+            <div class="service-card scroll-animate">
+                <div class="service-icon"><i class="fas fa-users"></i></div>
+                <h3>Sesje Rodzinne</h3>
+                <p>Chwile spędzone z rodziną zasługują na trwałe wspomnienia.</p>
+                <span class="service-price">od 450 zł</span>
+            </div>
+            <div class="service-card scroll-animate">
+                <div class="service-icon"><i class="fas fa-heart"></i></div>
+                <h3>Sesje Ciążowe</h3>
+                <p>Wyjątkowy czas w Twoim życiu warto zachować na fotografiach.</p>
+                <span class="service-price">od 400 zł</span>
+            </div>
+            <div class="service-card scroll-animate">
+                <div class="service-icon"><i class="fas fa-ring"></i></div>
+                <h3>Sesje Narzeczeńskie</h3>
+                <p>Romantyczna sesja przed ślubem dla zakochanych par.</p>
+                <span class="service-price">od 500 zł</span>
+            </div>
+            <div class="service-card scroll-animate">
+                <div class="service-icon"><i class="fas fa-camera"></i></div>
+                <h3>Sesje Portretowe</h3>
+                <p>Profesjonalne portrety indywidualne w studio lub plenerze.</p>
+                <span class="service-price">od 300 zł</span>
+            </div>
+            <div class="service-card scroll-animate">
+                <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+                <h3>Sesje Biznesowe</h3>
+                <p>Profesjonalne zdjęcia do CV, LinkedIn i materiałów firmowych.</p>
+                <span class="service-price">od 250 zł</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <h2 class="section-title scroll-animate">Cennik</h2>
+        <p class="section-subtitle scroll-animate">Pakiety Sesji</p>
+        <div class="pricing-grid">
+            <div class="pricing-card scroll-animate">
+                <h3>Mini</h3>
+                <div class="price">350 zł</div>
+                <ul>
+                    <li>30 minut sesji</li>
+                    <li>10 zdjęć po obróbce</li>
+                    <li>1 lokalizacja</li>
+                    <li>Galeria online</li>
+                    <li>Czas realizacji: 7 dni</li>
+                </ul>
+                <a href="#contact" class="btn">Wybieram</a>
+            </div>
+            <div class="pricing-card featured scroll-animate">
+                <h3>Standard</h3>
+                <div class="price">550 zł</div>
+                <ul>
+                    <li>60 minut sesji</li>
+                    <li>25 zdjęć po obróbce</li>
+                    <li>2 lokalizacje</li>
+                    <li>Galeria online</li>
+                    <li>Czas realizacji: 5 dni</li>
+                </ul>
+                <a href="#contact" class="btn">Wybieram</a>
+            </div>
+            <div class="pricing-card scroll-animate">
+                <h3>Premium</h3>
+                <div class="price">850 zł</div>
+                <ul>
+                    <li>120 minut sesji</li>
+                    <li>50 zdjęć po obróbce</li>
+                    <li>Dowolna liczba lokalizacji</li>
+                    <li>Galeria online + pendrive</li>
+                    <li>Czas realizacji: 3 dni</li>
+                </ul>
+                <a href="#contact" class="btn">Wybieram</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title scroll-animate">Kontakt</h2>
+        <p class="section-subtitle scroll-animate">Umów Swoją Sesję</p>
+        <div class="contact-container">
+            <div class="contact-info scroll-animate">
+                <h3>Dane Kontaktowe</h3>
+                <p><strong>Calla Photographie</strong></p>
+                <p>Plac Wolności 7</p>
+                <p>78-200 Czarnków</p>
+                <br>
+                <p><i class="fas fa-phone"></i> <a href="tel:+48721422541">+48 721 422 541</a></p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:calla.photographie@gmail.com">calla.photographie@gmail.com</a></p>
+                <br>
+                <p><strong>Godziny pracy:</strong></p>
+                <p>Poniedziałek - Piątek: 9:00 - 18:00</p>
+                <p>Sobota: 10:00 - 14:00</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/CallaPhotographie" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/callaphotographie" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="tel:+48721422541"><i class="fas fa-phone"></i></a>
+                    <a href="mailto:calla.photographie@gmail.com"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <form class="contact-form scroll-animate" onsubmit="sendToWhatsApp(event)">
+                <input type="text" id="name" placeholder="Imię i nazwisko" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="tel" id="phone" placeholder="Telefon" required>
+                <select id="service" required>
+                    <option value="">Wybierz rodzaj sesji</option>
+                    <option value="Sesja Roczkowa">Sesja Roczkowa</option>
+                    <option value="Sesja Rodzinna">Sesja Rodzinna</option>
+                    <option value="Sesja Ciążowa">Sesja Ciążowa</option>
+                    <option value="Sesja Narzeczeńska">Sesja Narzeczeńska</option>
+                    <option value="Sesja Portretowa">Sesja Portretowa</option>
+                    <option value="Sesja Biznesowa">Sesja Biznesowa</option>
+                </select>
+                <textarea id="message" rows="5" placeholder="Wiadomość / Preferowany termin" required></textarea>
+                <button type="submit"><i class="fab fa-whatsapp"></i> Wyślij przez WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+   <footer>
+    <img src="logo.png" alt="Calla Photographie Logo" class="footer-logo">
+    <p>Profesjonalna Fotografia w Czarnkowie i Okolicach</p>
+    <div class="copyright">
+        <p>&copy; 2026 Calla Photographie. Wszystkie prawa zastrzeżone.</p>
+        <p style="margin-top: 0.5rem;">Projekt strony: Design ByAlbi</p>
+    </div>
+</footer>
+
+
+    <script>
+        // Scroll Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.scroll-animate').forEach(el => observer.observe(el));
+
+        // Portfolio Filter
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.portfolio-item').forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // WhatsApp Form
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+            const text = `*Nowa rezerwacja sesji!*%0A%0A*Imię:* ${name}%0A*Email:* ${email}%0A*Telefon:* ${phone}%0A*Sesja:* ${service}%0A*Wiadomość:* ${message}`;
+            window.open(`https://api.whatsapp.com/send?phone=48721422541&text=${text}`, '_blank');
+            document.querySelector('.contact-form').reset();
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
